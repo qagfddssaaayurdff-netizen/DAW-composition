@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI DAW Studio | PRO</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;600;800&display=swap');
+        
+        :root {
+            --daw-bg: #0b0e14;
+            --track-bg: #161b22;
+            --accent-blue: #3b82f6;
+        }
+
+        body {
+            background-color: var(--daw-bg);
+            color: #e6edf3;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+        }
+
+        .timeline-grid {
+            background-size: 80px 100%;
+            background-image: linear-gradient(to right, #21262d 1px, transparent 1px);
+        }
+
+        .knob {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #21262d;
+            border: 2px solid #30363d;
+            position: relative;
+        }
+        
+        .knob::after {
+            content: '';
+            position: absolute;
+            top: 4px;
+            left: 50%;
+            width: 2px;
+            height: 8px;
+            background: var(--accent-blue);
+            transform: translateX(-50%) rotate(-45deg);
+        }
+    </style>
+</head>
+<body class="h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="h-14 border-b border-gray-800 flex justify-between items-center px-6 bg-black/40">
+        <div class="flex items-center gap-3">
+            <div class="w-8 h-8 bg-blue-600 rounded flex items-center justify-center font-bold">A</div>
+            <span class="font-extrabold tracking-tighter text-xl italic">AI DAW <span class="text-blue-500">PRO</span></span>
+        </div>
+        <div class="flex items-center gap-4">
+            <button class="bg-blue-600 hover:bg-blue-500 px-4 py-1.5 rounded-full text-xs font-bold transition">EXPORT PROJECT</button>
+        </div>
+    </header>
+
+    <!-- Main -->
+    <main class="flex-1 flex overflow-hidden">
+        <!-- Sidebar -->
+        <aside class="w-64 border-r border-gray-800 bg-[#0d1117] p-4 hidden md:block">
+            <h3 class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-4">Library</h3>
+            <div class="space-y-2 text-sm text-gray-400">
+                <div class="p-2 hover:bg-gray-800 rounded cursor-pointer">AI Generated Vocals</div>
+                <div class="p-2 hover:bg-gray-800 rounded cursor-pointer">Drum Stems</div>
+                <div class="p-2 hover:bg-gray-800 rounded cursor-pointer">MIDI Melodies</div>
+            </div>
+        </aside>
+
+        <!-- Timeline -->
+        <section class="flex-1 flex flex-col bg-[#0b0e14] relative">
+            <div class="h-8 border-b border-gray-800 timeline-grid"></div>
+            <div class="flex-1 overflow-y-auto">
+                <!-- Track 1 -->
+                <div class="flex h-24 border-b border-gray-800/50">
+                    <div class="w-[200px] bg-[#161b22] border-r border-gray-800 p-3 flex flex-col justify-between">
+                        <div class="flex justify-between">
+                            <span class="text-xs font-bold">VOCAL (AI)</span>
+                            <div class="flex gap-1">
+                                <button class="w-5 h-5 rounded bg-gray-800 text-[10px]">M</button>
+                                <button class="w-5 h-5 rounded bg-blue-900/50 text-blue-400 text-[10px]">S</button>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="knob"></div>
+                            <div class="flex-1 h-1 bg-gray-800 rounded-full"><div class="h-full bg-blue-500 w-2/3"></div></div>
+                        </div>
+                    </div>
+                    <div class="flex-1 timeline-grid relative p-2">
+                        <div class="h-full w-2/3 bg-blue-500/10 border border-blue-500/30 rounded flex items-center justify-around px-4">
+                            <div class="w-1 bg-blue-400/40 h-8"></div><div class="w-1 bg-blue-400/40 h-12"></div><div class="w-1 bg-blue-400/40 h-6"></div><div class="w-1 bg-blue-400/40 h-14"></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Track 2 -->
+                <div class="flex h-24 border-b border-gray-800/50">
+                    <div class="w-[200px] bg-[#161b22] border-r border-gray-800 p-3 flex flex-col justify-between">
+                        <div class="flex justify-between">
+                            <span class="text-xs font-bold text-gray-400">BEAT (AI)</span>
+                            <div class="flex gap-1">
+                                <button class="w-5 h-5 rounded bg-gray-800 text-[10px]">M</button>
+                                <button class="w-5 h-5 rounded bg-gray-800 text-[10px]">S</button>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <div class="knob"></div>
+                            <div class="flex-1 h-1 bg-gray-800 rounded-full"><div class="h-full bg-gray-600 w-1/2"></div></div>
+                        </div>
+                    </div>
+                    <div class="flex-1 timeline-grid relative p-2">
+                        <div class="h-full w-1/2 bg-gray-500/10 border border-gray-500/30 rounded flex items-center justify-around px-4">
+                            <div class="w-1 bg-gray-600 h-10"></div><div class="w-1 bg-gray-600 h-10"></div><div class="w-1 bg-gray-600 h-10"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Playhead -->
+            <div class="absolute top-0 bottom-0 left-[350px] w-px bg-yellow-400 shadow-lg z-10"></div>
+        </section>
+    </main>
+
+    <!-- Footer / Prompt -->
+    <footer class="bg-[#0d1117] border-t border-gray-800 p-6">
+        <div class="max-w-4xl mx-auto flex flex-col gap-4">
+            <div class="flex gap-3">
+                <input type="text" id="prompt" placeholder="어떤 곡을 만들까요? (예: 120BPM, 신나는 보컬로이드 J-POP...)" 
+                       class="flex-1 bg-[#161b22] border border-gray-700 rounded-xl px-5 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <button onclick="generate()" class="bg-blue-600 hover:bg-blue-500 text-white px-8 py-3 rounded-xl font-bold transition">GENERATE</button>
+            </div>
+            <div class="flex justify-between items-center text-xs text-gray-500 border-t border-gray-800 pt-4">
+                <div class="flex gap-6 items-center">
+                    <button class="text-2xl hover:text-white">▶</button>
+                    <div class="font-mono"><span class="text-gray-600 italic">Tempo:</span> 128.00 BPM</div>
+                    <div class="font-mono"><span class="text-gray-600 italic">Pos:</span> 004.02.00</div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span>MASTER VOL</span>
+                    <input type="range" class="w-32 accent-blue-500">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function generate() {
+            const p = document.getElementById('prompt').value;
+            if(!p) return alert("프롬프트를 입력하세요.");
+            alert("AI 생성 요청됨: " + p);
+        }
+        console.log("AI DAW UI Initialized");
+    </script>
+</body>
+</html>
